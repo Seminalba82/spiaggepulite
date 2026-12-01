@@ -1,0 +1,56 @@
+SPIAGGE PULITE - v0.8   (ex U Gabbianu di San Leone)
+Creato da Alberto Seminerio - proprietà di Il Capone Quiz
+
+COSA C'È QUI DENTRO
+- index.html            il gioco completo in un solo file (grafica 3D, suoni e musica inclusi)
+- vercel.json           stessa configurazione degli altri giochi
+- favicon.ico, icons/   icone del sito e per la schermata Home del telefono
+- manifest.webmanifest  per aggiungere il gioco alla schermata Home
+- og-image.jpg          anteprima quando condividi il link (1200x630)
+- robots.txt, sitemap.xml
+(nella cartella a parte: la copertina 800x450 per la sala giochi)
+
+COME SI GIOCA
+- Scrivi il nome (obbligatorio) e premi GIOCA. Sei un gabbiano sul lungomare di San Leone.
+- Trascina il dito: il gabbiano ti segue (destra/sinistra e su/giù). Al computer: mouse o frecce.
+  Dal menu PAUSA puoi regolare la sensibilità del dito (BASSA / MEDIA / ALTA).
+- Scendi basso per rubare da mangiare: arancine, gelati, panini, patatine, pizza, cannoli,
+  i pesci che saltano dal mare. Colpi di fila = moltiplicatore fino a x3.
+- Raccogli i rifiuti: lattine (40), bottiglie (50), cartacce (30) e i SACCHI DELL'IMMONDIZIA (250).
+  Danno punti e moltiplicatore, ma non riempiono la barra FAMI.
+- La barra FAMI scende sempre: se si svuota, partita finita. Mangiare la riempie.
+- Hai 5 piume: ne perdi una contro ombrelloni, palme, aquiloni, palloni e altri gabbiani.
+- Ogni cosa mangiata dà un "regalino" (pulsante in basso a destra, o barra spaziatrice):
+  sganciarlo quando il cerchio bianco passa su qualcuno. Gente +80, vigile +200.
+  I LORDI (cartello rosso LORDU) valgono +500. Il Capone vale +300 e ti dà +1 vita (fino a 5).
+- Ogni tanto c'è il Capone col panino da 400 punti: prendilo dal lato del mare,
+  dall'altro lato c'è la scopa (grande e gialla, con un cerchio rosso sulla passeggiata a segnare il pericolo).
+- Più vai avanti più si va veloci, e arriva il tramonto e poi la notte.
+
+CLASSIFICA TOP 10 MENSILE (Firebase)
+Usa lo stesso database del Super Capone, al percorso:   arcade/gabbianu/top
+Ogni punteggio ha la data: il gioco mostra solo quelli del mese in corso (ora italiana),
+quindi il 1° del mese la classifica riparte da zero da sola.
+Nelle REGOLE del Realtime Database (progetto "super-capone"), dentro "arcade": { ... }
+accanto agli altri giochi aggiungi:
+
+"gabbianu": {
+  "top": { ".read": true, ".write": true }
+}
+
+Finché non le aggiungi (o senza rete) il gioco funziona lo stesso e mostra i record del telefono.
+
+COME PUBBLICARLO
+Come gli altri: nuovo repository su GitHub, carichi TUTTO il contenuto di questa cartella
+(compresa la cartella icons), lo colleghi a Vercel e aggiungi il sottodominio su Cloudflare.
+I file (canonical, anteprima social, sitemap, robots) sono preparati per:
+   https://spiaggepulite.ilcaponequiz.win
+Se scegli un altro indirizzo, vanno cambiati in index.html, robots.txt e sitemap.xml.
+Poi: scheda in sala giochi con la copertina (bollino NOVITÀ) e il gioco tra le ?stats.
+
+DA SAPERE (v0.8)
+- Difficoltà v0.8: inizio più tranquillo (meno ombrelloni e palme nei primi 150 m) e urti al limite perdonati.
+  Un giocatore che insegue solo il cibo senza schivare dura circa un minuto; chi schiva bene molto di più.
+- Provato in automatico e con tocchi simulati; ancora da provare su un telefono vero.
+- Suoni e musica sono sintetizzati e nessuno li ha ancora ascoltati.
+- Scritte e battute in siciliano sono provvisorie: correggile tu.
