@@ -1,8 +1,9 @@
-SPIAGGE PULITE - v0.8   (ex U Gabbianu di San Leone)
+SPIAGGE PULITE - v0.9   (ex U Gabbianu di San Leone)
 Creato da Alberto Seminerio - proprietà di Il Capone Quiz
 
 COSA C'È QUI DENTRO
 - index.html            il gioco completo in un solo file (grafica 3D, suoni e musica inclusi)
+- musica.mp3            la musica di sottofondo (Echoes of Lumen, chiptune), si ripete in loop
 - vercel.json           stessa configurazione degli altri giochi
 - favicon.ico, icons/   icone del sito e per la schermata Home del telefono
 - manifest.webmanifest  per aggiungere il gioco alla schermata Home
@@ -48,9 +49,10 @@ I file (canonical, anteprima social, sitemap, robots) sono preparati per:
 Se scegli un altro indirizzo, vanno cambiati in index.html, robots.txt e sitemap.xml.
 Poi: scheda in sala giochi con la copertina (bollino NOVITÀ) e il gioco tra le ?stats.
 
-DA SAPERE (v0.8)
-- Difficoltà v0.8: inizio più tranquillo (meno ombrelloni e palme nei primi 150 m) e urti al limite perdonati.
+DA SAPERE (v0.9)
+- Difficoltà v0.9: inizio più tranquillo (meno ombrelloni e palme nei primi 150 m) e urti al limite perdonati.
   Un giocatore che insegue solo il cibo senza schivare dura circa un minuto; chi schiva bene molto di più.
 - Provato in automatico e con tocchi simulati; ancora da provare su un telefono vero.
-- Suoni e musica sono sintetizzati e nessuno li ha ancora ascoltati.
+- La musica di sottofondo è il brano musica.mp3 (si spegne dal menu PAUSA); gli effetti sonori sono sintetizzati e nessuno li ha ancora ascoltati.
+- Prima di pubblicare in modo commerciale (Play Store, pubblicità) controlla la licenza del brano.
 - Scritte e battute in siciliano sono provvisorie: correggile tu.
