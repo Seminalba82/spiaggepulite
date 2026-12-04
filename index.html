@@ -169,7 +169,7 @@ input#name.err{border-color:var(--rosso);box-shadow:0 0 0 4px rgba(213,31,42,.55
         <a class="btn rosso sala" href="https://salagiochi.ilcaponequiz.win/" target="_blank" rel="noopener">PROVA ANCHE GLI ALTRI GIOCHI DEL CAPONE<small>LA SALA GIOCHI DI ALBERTO SEMINERIO: TUTTI I GIOCHI GRATIS</small></a>
       </div>
       <div class="promo">VUOI IL TUO GIOCO ARCADE PERSONALIZZATO O VUOI SCOPRIRE ALTRI GIOCHI? VISITA <a href="https://ilcaponequiz.win/" target="_blank" rel="noopener">ILCAPONEQUIZ.WIN</a> O CONTATTA <a href="https://wa.me/393295428123?text=Ciao%20Alberto%2C%20ho%20giocato%20a%20SPIAGGE%20PULITE%20e%20vorrei%20un%20gioco%20arcade%20personalizzato." target="_blank" rel="noopener">ALBERTO SEMINERIO</a></div>
-      <p class="cred">GIOCO CREATO DA <a href="https://albertoseminerio.com" target="_blank" rel="noopener">ALBERTO SEMINERIO</a> · DI PROPRIETÀ DI IL CAPONE QUIZ™ DI ALBERTO SEMINERIO · v0.9<br>Tutti i diritti riservati</p>
+      <p class="cred">GIOCO CREATO DA <a href="https://albertoseminerio.com" target="_blank" rel="noopener">ALBERTO SEMINERIO</a> · DI PROPRIETÀ DI IL CAPONE QUIZ™ DI ALBERTO SEMINERIO · v1.0<br>Tutti i diritti riservati</p>
     </div>
   </div>
   <div id="hud" class="hid">
@@ -202,7 +202,7 @@ input#name.err{border-color:var(--rosso);box-shadow:0 0 0 4px rgba(213,31,42,.55
    U PANI DI SAN CALÒ — creato da Alberto Seminerio · Il Capone Quiz
    ============================================================ */
 const T=THREE,PI=Math.PI,TAU=PI*2;
-const VERSION='0.9';
+const VERSION='1.0';
 const rnd=(a,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
 const pick=a=>a[(Math.random()*a.length)|0];
 const clamp=(v,a,b)=>v<a?a:(v>b?b:v);
@@ -668,6 +668,11 @@ const URLA=['Latru!','Disgraziatu!','U me manciari!','Talè chi fa!','Gabbianu f
 const FOOD={arancina:{n:"L'arancina",p:100},gilatu:{n:'U gilatu',p:80},paninu:{n:'U paninu',p:120},patatini:{n:'I patatini',p:60},pizza:{n:'A pizza',p:100},cannolu:{n:'U cannolu',p:150},pisci:{n:'U pisci',p:150},capone:{n:'U PANINU DÛ CAPONE',p:400},sacco:{n:'U SACCU',p:250},buttigghia:{n:'A buttigghia',p:50},lattina:{n:'A lattina',p:40},carta:{n:'A cartazza',p:30}};
 const FKEYS=['arancina','gilatu','paninu','patatini','pizza','cannolu'];
 
+/* ---------- statistiche (visite e partite, anonime) */
+const Stat={u:'https://super-capone-default-rtdb.europe-west1.firebasedatabase.app/arcade/gabbianu/',
+  send(path,body){try{fetch(this.u+path,{method:path.endsWith('plays.json')?'POST':'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:true}).catch(()=>{});}catch(e){}},
+  visit(){this.send('stats/visits.json',{'.sv':{increment:1}});},
+  play(){this.send('plays.json',{t:Date.now(),n:String((typeof S!=='undefined'&&S.name)||'').slice(0,14),s:0});}};
 /* ---------- classifica mensile */
 const LB_URL='https://super-capone-default-rtdb.europe-west1.firebasedatabase.app/arcade/gabbianu/';
 const _mf=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit'});
@@ -819,7 +824,7 @@ function bombUpdate(dt){const d=G.v*dt;for(const b of BOMBS){if(!b.on)continue;b
     if(done){b.on=false;b.m.visible=false;}}}
 
 /* ---------- partita */
-function startGame(){++G.seq;clearAll();Object.assign(G,{state:'play',over:false,paused:false,score:0,scf:0,dist:0,en:1,pi:5,am:0,combo:0,comboT:0,inv:0,eaten:0,x:0,y:3.5,tx:0,ty:3.5,spawnD:0,capD:rnd(170,230),gulp:0,tumble:0,fall:0,tipAm:false,tipCap:false,tipTrash:false,tipLordu:false,v:15});
+function startGame(){++G.seq;Stat.play();clearAll();Object.assign(G,{state:'play',over:false,paused:false,score:0,scf:0,dist:0,en:1,pi:5,am:0,combo:0,comboT:0,inv:0,eaten:0,x:0,y:3.5,tx:0,ty:3.5,spawnD:0,capD:rnd(170,230),gulp:0,tumble:0,fall:0,tipAm:false,tipCap:false,tipTrash:false,tipLordu:false,v:15});
   while(GULL.beak.children.length)GULL.beak.remove(GULL.beak.children[0]);uiGame();hudRefresh();hint('Trascina il dito per volare. Scendi basso: ruba da mangiare e raccogli i rifiuti. Hai 5 piume: cacca in testa al Capone = +1 vita!');Snd.gull&&Snd.gull();}
 function finish(why){if(G.over)return;G.over=true;++G.seq;G.state='end';G.why=why;G.fall=0;S.played++;G.score=Math.round(G.score);if(G.score>S.best)S.best=G.score;save();Snd.sad();hint('');setTimeout(()=>uiEnd(why),900);}
 function gameUpdate(dt){G.t+=dt;const st=G.state,play=st==='play';
@@ -921,7 +926,7 @@ let _last=0,_skip=false;
 function sim(dt){if(G.paused)return;tickTime(dt);gameUpdate(dt);if(CAPE.on)caponeUpdate(CAP,dt,G.t);for(const p of W.people){}applySky(G.hour);worldUpdate(dt,G.t,G.v);fxUpdate(dt);camUpdate(dt);uiFrame(dt);}
 function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,Math.max(0,(now-_last)/1000));_last=now;if(document.hidden||!dt||_skip)return;sim(dt);REN.render(W.scene,CAMERA);}
 function main(){
-  loadSave();const canvas=$('#c');try{REN=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});}catch(e){REN=null;}
+  loadSave();Stat.visit();const canvas=$('#c');try{REN=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});}catch(e){REN=null;}
   if(!REN){$('#title').innerHTML='<div class="box" style="margin:auto"><h3>Peccato!</h3><p>Questo dispositivo non riesce ad avviare la grafica 3D.</p></div>';return;}
   REN.outputEncoding=T.sRGBEncoding;REN.shadowMap.enabled=true;REN.shadowMap.type=T.PCFSoftShadowMap;CAMERA=new T.PerspectiveCamera(60,innerWidth/innerHeight,.1,800);
   buildWorld();fxInit(W.scene);
